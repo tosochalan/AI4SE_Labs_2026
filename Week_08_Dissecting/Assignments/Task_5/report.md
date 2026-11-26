@@ -1,0 +1,1 @@
+Created skill at .github/skills/coursework-assignment-helper/SKILL.md

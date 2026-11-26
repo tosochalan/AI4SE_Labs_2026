@@ -1,0 +1,1 @@
+I asked GitHub Copilot in VS Code to create a repository-level `AGENTS.md` based on the project structure and coursework conventions; no slash command was needed. VS Code also supports creating project instructions in its Customizations editor.

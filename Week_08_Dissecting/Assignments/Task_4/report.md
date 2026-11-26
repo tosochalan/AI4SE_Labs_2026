@@ -1,0 +1,1 @@
+I created the selectable **Study Coach** custom agent in `.github/agents/study-coach.agent.md`. In VS Code, custom agents act as reusable modes and can be selected from the agent picker; their instructions and optional model are configured in the `.agent.md` file. No slash command is needed.
