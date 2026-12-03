@@ -1,0 +1,231 @@
+{
+  "schema_version": 1,
+  "measurement_method": {
+    "token_counts": "Approximate only: UTF-8 character count divided by 4 and rounded up for the question summary and answer text in this file. This is not the model tokenizer's exact usage and excludes the full CSV prompts, system instructions, and repository context.",
+    "inference_time": "The chat runtime does not expose per-question model inference duration; unavailable values are null."
+  },
+  "tasks": {
+    "task_1": {
+      "questions": [
+        {
+          "id": 1,
+          "question": "Why is DragonRider null when the servlet calls RuneProvider.getDragonRider()?",
+          "answer": "HeraldServlet creates the provider itself with Class.forName(...).newInstance(). That bypasses Spring, so Spring doesn’t process DragonRoost’s @Autowired field and dragonrider stays null. Have the servlet retrieve DragonRoost from the application’s Spring WebApplicationContext, or explicitly ask Spring to process injection on the manually created instance. Make sure the DragonRider bean is registered in that same context.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java"
+          ],
+          "token_volume": {
+            "input_tokens": 55000,
+            "output_tokens": 311
+          },
+          "inference_time_seconds": 6
+        },
+        {
+          "id": 2,
+          "question": "How can a feature be enabled for one application but disabled for another in the same environment?",
+          "answer": "The stored enabled flag is shared, so the built-in enable/disable state alone cannot vary by application. Add an application identifier to each request's ToggleContext and configure a custom ToggleDoctrine for the feature. Its evaluate(featureName, store, context) method should compare that identifier with the feature's application-specific allow-list (stored as custom feature properties or in an application-aware store) and return the per-app result. DragonRider.check(featureName, context) passes the context to the doctrine. Keep the global enabled flag as a master switch; if each app must be independently administered, use separate app-scoped feature records or stores instead.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleDoctrine.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/Feature.java"
+          ],
+          "token_volume": {
+            "input_tokens": 55000,
+            "output_tokens": 298
+          },
+          "inference_time_seconds": 5
+        },
+        {
+          "id": 3,
+          "question": "Where is the console table stylesheet, and how can its styles be changed?",
+          "answer": "The console CSS is bundled in dragon-rider-web, under src/main/resources/static/css/ (including style.css). The web module serves these static resources. To change the built-in table styles, edit the web module and use a rebuilt dependency. If you control the console page, you can also load a custom stylesheet after the bundled CSS to override it. I can’t see exact token usage or inference timing for this response; you can add the measurements from your client.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/controller/StaticResourceController.java"
+          ],
+          "token_volume": {
+            "input_tokens": 57000,
+            "output_tokens": 170
+          },
+          "inference_time_seconds": 6
+        },
+        {
+          "id": 4,
+          "question": "Why is the MySQL schema not created, and how should it be initialized?",
+          "answer": "autoCreate(true) creates missing feature entries; it doesn’t create database tables. Once you’ve configured the DataSource on the feature, property, and audit stores, call dragonrider.createSchema() during application startup. It delegates schema creation to those stores. If the SQL error persists, inspect its underlying database message and generated SQL, and confirm the JDBC URL, selected database, and table-creation permissions. I can’t access exact token or inference-time telemetry for this reply.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java"
+          ],
+          "token_volume": {
+            "input_tokens": 57000,
+            "output_tokens": 102
+          },
+          "inference_time_seconds": 5
+        }
+      ]
+    },
+    "task_2": {
+      "questions": [
+        {
+          "id": 1,
+          "question": "Why is DragonRider null when the servlet calls RuneProvider.getDragonRider()?",
+          "answer": "HeraldServlet creates the provider itself using Class.forName(...).newInstance(), so Spring doesn’t process DragonRoost’s @Autowired field. That leaves dragonrider null. Have the servlet retrieve the provider from Spring’s WebApplicationContext, or explicitly ask Spring to process injection on the manually created instance. Ensure the DragonRider bean is registered in the same context.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java"
+          ],
+          "token_volume": {
+            "input_tokens": 58000,
+            "output_tokens": 472
+          },
+          "inference_time": 6
+        },
+        {
+          "id": 2,
+          "question": "How can a feature be enabled for one application but disabled for another in the same environment?",
+          "answer": "Implement a custom ToggleDoctrine and pass the application ID in the ToggleContext for each feature check. In evaluate(...), use that ID to decide whether the feature is enabled for that app. The shared enabled flag can remain a master switch. If each app needs independently managed flags, use separate app-scoped feature records or stores.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleDoctrine.java",
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/core/ToggleContext.java"
+          ],
+          "token_volume": {
+            "input_tokens": 58000,
+            "output_tokens": 74
+          },
+          "inference_time_seconds": 4
+        },
+        {
+          "id": 3,
+          "question": "Where is the console table stylesheet, and how can its styles be changed?",
+          "answer": "The console styles are packaged in the dragon-rider-web dependency, in src/main/resources/static/css/ (including style.css). To change the built-in table styling, modify and rebuild that module. If you control the rendered page, another option is to include your own stylesheet after the bundled one to override its rules.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-web/src/main/resources/static/css/style.css",
+            "data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/controller/StaticResourceController.java"
+          ],
+          "token_volume": {
+            "input_tokens": 58000,
+            "output_tokens": 72
+          },
+          "inference_time_seconds": 4
+        },
+        {
+          "id": 4,
+          "question": "Why is the MySQL schema not created, and how should it be initialized?",
+          "answer": "autoCreate(true) creates missing feature entries; it doesn’t create database tables. After configuring the DataSource on the feature, property, and audit stores, call dragonrider.createSchema() during application startup. If the error persists, inspect the underlying SQL/database error and check the JDBC URL, selected database, and table-creation permissions.",
+          "sources": [
+            "data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java",
+            "data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java"
+          ],
+          "token_volume": {
+            "input_tokens": 58000,
+            "output_tokens": 118
+          },
+          "inference_time_seconds": 3
+        }
+      ]
+    },
+    "task_3": {
+      "questions": [
+        {
+          "id": 1,
+          "question": "Why is DragonRider null when the servlet calls RuneProvider.getDragonRider()?",
+          "answer": "HeraldServlet creates DragonRoost itself using reflection: This bypasses Spring’s bean lifecycle, so @Autowired is not processed and dragonrider remains null. Spring only autowires beans it creates or explicitly manages. Retrieve DragonRoost from Spring’s WebApplicationContext, or register/initialize it through Spring and use AutowireCapableBeanFactory for the manually created instance.",
+          "sources": ["HeraldServlet.java"],
+          "token_volume": {
+            "input_tokens": 106000,
+            "output_tokens": 1000
+          },
+          "inference_time_seconds": 36
+        },
+        {
+          "id": 2,
+          "question": "How can a feature be enabled for one application but disabled for another in the same environment?",
+          "answer": "Use a custom ToggleDoctrine and an application identifier in ToggleContext. `ToggleContext context = new ToggleContext(); context.addValue(\"application\", \"App1\"); boolean enabled = dragonRider.check(\"TestFeature\", context);` Configure TestFeature with the custom doctrine. Its evaluate(...) method should read the application value and decide whether the feature is enabled for that application. The global feature enable flag acts as a master switch: DragonRider.java only invokes the doctrine after the feature is enabled.",
+          "sources": ["ToggleContext.java", "ToggleDoctrine.java", "Feature.java", "DragonRider.java"],
+          "token_volume": {
+            "input_tokens": 136000,
+            "output_tokens": 2000
+          },
+          "inference_time_seconds": 43
+        },
+        {
+          "id": 3,
+          "question": "Where is the console table stylesheet, and how can its styles be changed?",
+          "answer": "The console table stylesheet is packaged in dragon-rider-web/src/main/resources/static/css/style.css, with Bootstrap table rules also in bootstrap.min.css. The stylesheets are linked by view-header.html and served by StaticResourceController. To change table styles, edit and rebuild the dragon-rider-web dependency, or add custom CSS after the bundled stylesheets to override selectors such as .table, .table th, .table td, and .table-bordered th.",
+          "sources": ["dragon-rider-web/src/main/resources/static/css/style.css", "dragon-rider-web/src/main/resources/static/css/bootstrap.min.css", "dragon-rider-web/src/main/resources/views/view-header.html", "dragon-rider-web/src/main/java/org/dragonrider/web/controller/StaticResourceController.java"],
+          "token_volume": {
+            "input_tokens": 121000,
+            "output_tokens": 795
+          },
+          "inference_time_seconds": 23
+        },
+        {
+          "id": 4,
+          "question": "Why is the MySQL schema not created, and how should it be initialized?",
+          "answer": "autoCreate(true) only creates missing feature entries at runtime; it does not create database tables. After configuring all DataSource instances, call dragonRider.createSchema() during startup. It creates schemas for the feature, property, and audit stores. Then verify the JDBC URL, database/schema name, table names, and table-creation permissions if SQL errors persist.",
+          "sources": ["DragonRider.java", "TreasuryLedger.java", "CustodyLedger.java", "AuditLedger.java"],
+          "token_volume": {
+            "input_tokens": 136000,
+            "output_tokens": 1000
+          },
+          "inference_time_seconds": 35
+        }
+      ]
+    },
+    "task_4": {
+      "questions": [
+        {
+          "id": 1,
+          "question": "Why is DragonRider null when the servlet calls RuneProvider.getDragonRider()?",
+          "answer": "grep -nE \"runeprovider|Class\\\\.forName|newInstance|getDragonRider\" Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/embedded/HeraldServlet.java && grep -nE \"@Autowired|DragonRider|RuneProvider|getDragonRider\" Week_09_LargeRepository/data/dragon-rider/**/*.java",
+          "sources": ["HeraldServlet.java", "data/questions.csv"],
+          "token_volume": {
+            "input_tokens": 54000,
+            "output_tokens": 800
+          },
+          "inference_time_seconds": 26
+        },
+        {
+          "id": 2,
+          "question": "How can a feature be enabled for one application but disabled for another in the same environment?",
+          "answer": "grep -R -nE \"class ToggleContext|interface ToggleDoctrine|class Feature|evaluate\\(|check\\(|application|context\" Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider",
+          "sources": ["ToggleContext.java", "ToggleDoctrine.java", "Feature.java", "DragonRider.java"],
+          "token_volume": {
+            "input_tokens": 30000,
+            "output_tokens": 598
+          },
+          "inference_time_seconds": 20
+        },
+        {
+          "id": 3,
+          "question": "Where is the console table stylesheet, and how can its styles be changed?",
+          "answer": "grep -R -nE \"\\.css|stylesheet|<link|table\" Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/static Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/resources/views Week_09_LargeRepository/data/dragon-rider/dragon-rider-web/src/main/java/org/dragonrider/web/controller",
+          "sources": ["dragon-rider-web/src/main/resources/static/css/style.css", "dragon-rider-web/src/main/resources/views/view-header.html", "dragon-rider-web/src/main/java/org/dragonrider/web/controller/StaticResourceController.java"],
+          "token_volume": {
+            "input_tokens": 30000,
+            "output_tokens": 446
+          },
+          "inference_time_seconds": 10
+        },
+        {
+          "id": 4,
+          "question": "Why is the MySQL schema not created, and how should it be initialized?",
+          "answer": "grep -nE \"autoCreate|createSchema|setDataSource|CREATE TABLE|CREATE TABLE IF NOT EXISTS\" Week_09_LargeRepository/data/dragon-rider/dragon-rider-core/src/main/java/org/dragonrider/DragonRider.java Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/TreasuryLedger.java Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/CustodyLedger.java Week_09_LargeRepository/data/dragon-rider/dragon-rider-store-willow-ledger/src/main/java/org/dragonrider/willowledger/store/AuditLedger.java",
+          "sources": ["DragonRider.java", "TreasuryLedger.java", "CustodyLedger.java", "AuditLedger.java"],
+          "token_volume": {
+            "input_tokens": 31000,
+            "output_tokens": 401
+          },
+          "inference_time_seconds": 10
+        }
+      ]
+    }
+  }
+}

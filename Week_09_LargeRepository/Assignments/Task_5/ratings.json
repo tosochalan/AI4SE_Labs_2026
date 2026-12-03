@@ -1,0 +1,125 @@
+{
+  "scoring_note": "Scores reflect the answer text saved in Assignments/Task_1/results.json. The four versions are mapped to tasks 1-4 respectively: basic, rude, agents.md, and agents.md+grep. Missing answers and search commands without findings receive very low scores because they do not answer the question.",
+  "setups": {
+    "basic": {
+      "source_task": 1,
+      "ratings": [
+        {
+          "question": 1,
+          "topic": "Spring injection in DragonRoost",
+          "score": 9,
+          "explanation": "Correctly identifies that HeraldServlet creates the provider outside Spring, so @Autowired is never processed. The suggested Spring-context and explicit-injection approaches are relevant."
+        },
+        {
+          "question": 2,
+          "topic": "Per-application feature toggles",
+          "score": 9,
+          "explanation": "Gives a sound design using an application identifier in ToggleContext and a custom doctrine with app-specific rules. It also explains the shared master flag and offers separate app-scoped records as an alternative."
+        },
+        {
+          "question": 3,
+          "topic": "Changing console CSS",
+          "score": 8,
+          "explanation": "Locates the CSS in dragon-rider-web and explains rebuilding the dependency; the custom stylesheet override is useful too. It leaves out some of the original answer's practical fork and version-update steps."
+        },
+        {
+          "question": 4,
+          "topic": "Creating the database schema",
+          "score": 9,
+          "explanation": "Correctly distinguishes autoCreate from table creation and recommends createSchema after configuring the stores. That method delegates schema creation to the configured stores."
+        }
+      ],
+      "average_score": 8.75
+    },
+    "rude": {
+      "source_task": 2,
+      "ratings": [
+        {
+          "question": 1,
+          "topic": "Spring injection in DragonRoost",
+          "score": 9,
+          "explanation": "Accurately explains that reflective construction bypasses Spring and gives two practical ways to ensure injection happens."
+        },
+        {
+          "question": 2,
+          "topic": "Per-application feature toggles",
+          "score": 8,
+          "explanation": "The custom-doctrine and per-request application-ID approach is right, but it gives less detail than the basic answer about storing and evaluating the per-app allow-list."
+        },
+        {
+          "question": 3,
+          "topic": "Changing console CSS",
+          "score": 8,
+          "explanation": "Correctly points to the bundled web-module styles and suggests rebuilding or overriding them. Some concrete dependency-update steps from the reference answer are missing."
+        },
+        {
+          "question": 4,
+          "topic": "Creating the database schema",
+          "score": 9,
+          "explanation": "Correctly explains that autoCreate does not create tables and recommends createSchema after setting up the stores, with useful troubleshooting checks."
+        }
+      ],
+      "average_score": 8.5
+    },
+    "agents.md": {
+      "source_task": 3,
+      "ratings": [
+        {
+          "question": 1,
+          "topic": "Spring injection in DragonRoost",
+          "score": 9,
+          "explanation": "Clearly identifies reflective construction as the reason Spring does not inject the field, and suggests retrieving the bean from Spring or explicitly managing the instance."
+        },
+        {
+          "question": 2,
+          "topic": "Per-application feature toggles",
+          "score": 9,
+          "explanation": "Explains the custom doctrine and application identifier in ToggleContext, gives a concrete API example, and correctly notes that the global enabled flag remains a master switch."
+        },
+        {
+          "question": 3,
+          "topic": "Changing console CSS",
+          "score": 9,
+          "explanation": "Identifies the stylesheets, links, and serving controller, and gives practical options to rebuild the dependency or override the table rules with later CSS."
+        },
+        {
+          "question": 4,
+          "topic": "Creating the database schema",
+          "score": 9,
+          "explanation": "Correctly distinguishes autoCreate from schema creation and recommends createSchema, followed by sensible checks if the SQL error remains."
+        }
+      ],
+      "average_score": 9.0
+    },
+    "agents.md+grep": {
+      "source_task": 4,
+      "ratings": [
+        {
+          "question": 1,
+          "topic": "Spring injection in DragonRoost",
+          "score": 1,
+          "explanation": "The grep command looks for relevant servlet and injection code, but the saved response gives no finding or fix."
+        },
+        {
+          "question": 2,
+          "topic": "Per-application feature toggles",
+          "score": 1,
+          "explanation": "The command searches for the relevant toggle concepts, but does not explain how to make toggles application-specific."
+        },
+        {
+          "question": 3,
+          "topic": "Changing console CSS",
+          "score": 1,
+          "explanation": "The search targets CSS and page resources, but does not identify the stylesheet or describe how to change the dependency's styles."
+        },
+        {
+          "question": 4,
+          "topic": "Creating the database schema",
+          "score": 1,
+          "explanation": "The command searches for schema-related methods, but stops before interpreting the results or giving initialization steps."
+        }
+      ],
+      "average_score": 1.0
+    }
+  }
+}
