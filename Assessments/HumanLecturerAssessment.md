@@ -61,3 +61,31 @@
 ## Task 3
 - Awarded: 2b
 - Commentary: you skill is nicely detailed (I noticed e.g. that LLM should identify and categorize requirements first); I particularly endorse that your skill accounts for need of maintenance and revisiting - 5. revise, 6. verify and maintain, Quality - such ADR and surrounding files might be subject to frequent change and it's good to keep in mind some hygiene around it; cool that your skill includes additional files - template; great that you observed some output improvements and less interaction needed - that is what we'd expect from a skill, less writing and feedback from human in scenarios that were already walked once in the hard way; the habit of storing completed (complex) tasks/sessions as skills and reusing them can help you create your own personal toolbox you can rely on
+
+# Week 06 Implementation
+- Awarded: 4.75b out of 5b
+- Commentary: Breakdown below
+
+## Task 1
+- Awarded: 0.5b
+- Commentary: CLI commands are the most reasonable option here, so nice
+
+## Task 2
+- Awarded: 1b
+- Commentary: AST-based chunking with character/line-based fallback is a great option here; great that you include headers in each chunk; also great that you prevent statement breaking; line-based chunking should feature some overlap between chunks to avoid context-based information loss (failure to implement this usually results in point loss, but in your case this is partially amended with the previously highlighted features); cool that you process all files, not just Python
+
+## Task 3
+- Awarded: 1b
+- Commentary: TF-IDF is an okay choice, but an embedder model (even a small generic one) would have been more interesting; same with vector database for vector storage over plain JSON
+
+## Task 4
+- Awarded: 0.5b
+- Commentary: cosine for vector similarity is the default, but usually also the best, so nice; the re-ranking boost is a nice touch
+
+## Task 5
+- Awarded: 0.75b
+- Commentary: nice that your setup works; the report could use some analysis on the failing test case
+
+## Bonus 1
+- Awarded: 1b
+- Commentary: deterministic dependency resolving plus RAG for extra context ("conceptual matches" is a nice way to put it, it may e.g. enforce repository-level consistency) is a great option here; the repair loop is a nice touch
