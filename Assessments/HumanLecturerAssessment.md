@@ -89,3 +89,37 @@
 ## Bonus 1
 - Awarded: 1b
 - Commentary: deterministic dependency resolving plus RAG for extra context ("conceptual matches" is a nice way to put it, it may e.g. enforce repository-level consistency) is a great option here; the repair loop is a nice touch
+
+# Week 08 Dissecting
+- Awarded: 6b out of 5b
+- Commentary: task 2 - did you also try invoking it?; task 10 - do you laso try comparing answers from different harnesses/models? Which then leads to trying subagents (because they can be spawned and compared with single instruction in a single place), but cool that you intend to keed your grasp of architecture (I refused to use generated code for server-level ReCaptcha handling because I did not like the structure), maybe you can try generating short functions text to get some relief from trivial tasks while being in charge of architecture (and also have control of low-level details, which is why I mention 'short' functions)
+
+## Task 1 - System prompt
+- Awarded: 0.5b
+
+## Task 2 - Slash command
+- Awarded: 0.5b
+
+## Task 3 - AGENTS.md
+- Awarded: 0.5b
+
+## Task 4 - Profile / mode
+- Awarded: 0.5b
+
+## Task 5 - Skill
+- Awarded: 0.5b
+
+## Task 6 - Subagents
+- Awarded: 0.5b
+
+## Task 7 - MCP tools
+- Awarded: 0.5b
+
+## Task 8 - Rules
+- Awarded: 0.5b
+
+## Task 9 - Stored configuration
+- Awarded: 1b
+
+## Task 10 - Bonus: typical LLM workflow
+- Awarded: 1b
